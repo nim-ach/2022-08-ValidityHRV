@@ -2,9 +2,11 @@
 # Importamos paquetes -----------------------------------------------------
 
 # Para análisis y visualización bayesiana
-library(rstanarm); options(mc.cores = parallel::detectCores())
-library(bayestestR);
-# library(bayesplot); bayesplot_theme_set(theme_default() + ggplot2::theme(text = ggplot2::element_text(family = "Times")))
+library(rstanarm)
+library(bayestestR)
+
+# Opciones multi-core
+options(mc.cores = parallel::detectCores())
 
 # Manipulación de datos
 library(dplyr)
@@ -23,283 +25,384 @@ posterior = function(object) {
   )
 }
 
-# Preparación de datos ----------------------------------------------------
-
-## Creamos deltas (∆) para poder describirlos ----
-sft_protocol <- sft_protocol %>%
-  mutate(
-    # PRE SFT
-    # Dominio de tiempo
-    pre_rmssd = f1_sft2_pre_rmssd - f1_sft1_pre_rmssd,
-    pre_sdnn = f1_sft2_pre_sdnn - f1_sft1_pre_sdnn,
-    pre_mean_rr = f1_sft2_pre_mean_rr - f1_sft1_pre_mean_rr,
-    # Dominio de frequencia
-    pre_hf = f1_sft2_pre_hf - f1_sft1_pre_hf,
-    pre_lf = f1_sft2_pre_lf - f1_sft1_pre_lf,
-    pre_vlf = f1_sft2_pre_vlf - f1_sft1_pre_vlf,
-    # Índices de actividad autonómica
-    pre_pns = f1_sft2_pre_pns - f1_sft1_pre_pns,
-    pre_sns = f1_sft2_pre_sns - f1_sft1_pre_sns,
-    pre_stress = f1_sft2_pre_stress - f1_sft1_pre_stress,
-
-    # POST SFT
-    # Dominio de tiempo
-    post_rmssd = f1_sft2_post_rmssd - f1_sft1_post_rmssd,
-    post_sdnn = f1_sft2_post_sdnn - f1_sft1_post_sdnn,
-    post_mean_rr = f1_sft2_post_mean_rr - f1_sft1_post_mean_rr,
-    # Dominio de frequencia
-    post_hf = f1_sft2_post_hf - f1_sft1_post_hf,
-    post_lf = f1_sft2_post_lf - f1_sft1_post_lf,
-    post_vlf = f1_sft2_post_vlf - f1_sft1_post_vlf,
-    # Índices de actividad autonómica
-    post_pns = f1_sft2_post_pns - f1_sft1_post_pns,
-    post_sns = f1_sft2_post_sns - f1_sft1_post_sns,
-    post_stress = f1_sft2_post_stress - f1_sft1_post_stress,
-  )
-
-
-
 # Modelos SFT ---------------------------------------------------------
 
 # MCMC hiperparámetros
 k = 50000
 ch = 5
 
-
 ## Dominios de tiempo ------------------------------------------------------
 
 ### RMSSD ----
 rmssd = list(); set.seed(123)
-rmssd$pre = stan_glm(pre_rmssd ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-rmssd$post = stan_glm(post_rmssd ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+rmssd$pre = stan_glm(
+  formula = pre_rmssd ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+rmssd$post = stan_glm(
+  formula = post_rmssd ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
 
 # lapply(rmssd, posterior)
 #> $pre
 #> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> -------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |   0.07 | [-1.47, 1.57] |  > .999 | 53.38% | [-0.42, 0.42] |    41.62% | 1.000 | 73981.00 | 0.073 (strong)
+#> (Intercept) |  -0.45 | [-1.27, 0.36] |   0.533 | 86.57% | [-0.42, 0.42] |    44.99% | 1.000 | 84341.00 | 0.073
 #>
 #> $post
 #> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> -------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  -0.18 | [-1.58, 1.20] |   0.959 | 60.55% | [-0.39, 0.39] |    41.25% | 1.000 | 78225.00 | 0.073 (strong)
+#> (Intercept) |   0.24 | [-0.49, 0.97] |   0.802 | 73.86% | [-0.38, 0.38] |    60.09% | 1.000 | 84403.00 | 0.048
 
 
 # lapply(rmssd, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal     0.06774194    10.49611
+#> 1 (Intercept)             normal              0    10.43409
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal        -0.1875    9.633558
+#> 1 (Intercept)             normal              0    9.459562
 
 ### SDNN ----
 sdnn = list(); set.seed(123)
-sdnn$pre = stan_glm(pre_sdnn ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-sdnn$post = stan_glm(post_sdnn ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+sdnn$pre = stan_glm(
+  formula = pre_sdnn ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+sdnn$post = stan_glm(
+  formula = post_sdnn ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
 
 # lapply(sdnn, posterior)
 #> $pre
 #> Parameter   | Median |       95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |   BF
 #> ------------------------------------------------------------------------------------------------------------ -
-#> (Intercept) |   4.64 | [1.42, 7.85] |   0.019 | 99.72% | [-0.89, 0.89] |     1.12% | 1.000 | 78605.00 | 3.72 (moderate)
+#> (Intercept) |   1.90 | [0.67, 3.12] |   0.014 | 99.83% | [-0.64, 0.64] |     2.28% | 1.000 | 85393.00 | 3.42
 #>
 #> $post
 #> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> -------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  -2.81 | [-6.25, 0.66] |   0.265 | 94.66% | [-0.97, 0.97] |    12.72% | 1.000 | 77653.00 | 0.275 (moderate)
+#> (Intercept) |   0.36 | [-1.18, 1.86] |   0.894 | 68.11% | [-0.79, 0.79] |    64.39% | 1.000 | 83343.00 | 0.043
 
 # lapply(sdnn, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal       4.632258    22.14266
+#> 1 (Intercept)             normal              0    15.98004
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal      -2.815625    24.23242
+#> 1 (Intercept)             normal              0    19.72066
 
 ### R-R ----
 mean_rr = list(); set.seed(123)
-mean_rr$pre = stan_glm(pre_mean_rr ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-mean_rr$post = stan_glm(post_mean_rr ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+mean_rr$pre = stan_glm(
+  formula = pre_mean_rr ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+mean_rr$post = stan_glm(
+  formula = post_mean_rr ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
 
 # lapply(mean_rr, posterior)
 #> $pre
-#> Parameter   | Median |         95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |          95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> --------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) | -18.90 | [-41.40, 4.00] |   0.244 | 95.11% | [-6.22, 6.22] |    11.57% | 1.000 | 75373.00 | 0.295 (moderate)
+#> (Intercept) | -19.62 | [-32.57, -7.06] |   0.013 | 99.85% | [-6.65, 6.65] |     2.37% | 1.000 | 85525.00 | 3.56
 #>
 #> $post
-#> Parameter   | Median |          95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |         95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> ---------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  14.83 | [-14.26, 43.52] |   0.578 | 84.91% | [-8.03, 8.03] |    25.80% | 1.000 | 74961.00 | 0.124 (moderate)
+#> (Intercept) |  10.60 | [-4.68, 25.86] |   0.384 | 91.55% | [-7.88, 7.88] |    35.28% | 1.000 | 83165.00 | 0.102
 
 # lapply(mean_rr, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal      -18.90323    155.6229
+#> 1 (Intercept)             normal              0    166.163
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal       14.78125    200.8528
+#> 1 (Intercept)             normal              0    196.9719
 
 
 ## Dominios de frecuencia --------------------------------------------------
 
 ### HF ----
 hf = list(); set.seed(123)
-hf$pre = stan_glm(pre_hf ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-hf$post = stan_glm(post_hf ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+hf$pre = stan_glm(
+  formula = pre_hf ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+hf$post = stan_glm(
+  formula = post_hf ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
 
 # lapply(hf, posterior)
 #> $pre
-#> Parameter   | Median |            95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |           95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> -------------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) | 138.75 | [-156.72, 427.25] |   0.623 | 83.01% | [-79.65, 79.65] |    27.31% | 1.000 | 75355.00 | 0.116 (moderate)
+#> (Intercept) | -10.86 | [-114.80, 94.53] |   0.979 | 58.12% | [-54.39, 54.39] |    68.21% | 1.000 | 86568.00 | 0.040
 #>
 #> $post
-#> Parameter   | Median |           95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |          95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> ------------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  38.85 | [-59.11, 134.35] |   0.715 | 79.00% | [-26.90, 26.90] |    31.40% | 1.000 | 75399.00 | 0.099 (strong)
+#> (Intercept) |  27.87 | [-23.41, 80.42] |   0.583 | 85.56% | [-26.81, 26.81] |    46.40% | 1.000 | 82199.00 | 0.069
 
 # lapply(hf, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal       139.2258    1991.306
+#> 1 (Intercept)             normal              0    1359.648
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal       38.71875    672.5041
+#> 1 (Intercept)             normal              0    670.24
 
 ### LF ----
 lf = list(); set.seed(123)
-lf$pre = stan_glm(pre_lf ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-lf$post = stan_glm(post_lf ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+lf$pre = stan_glm(
+  formula = pre_lf ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+lf$post = stan_glm(
+  formula = post_lf ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
 
 # lapply(lf, posterior)
 #> $pre
-#> Parameter   | Median |          95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |         95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> ------------------------------------------------------------------------------------------------------------------ -
-#> (Intercept) | 207.50 | [16.51, 406.23] |   0.105 | 98.03% | [-53.18, 53.18] |     5.34% | 1.000 | 76313.00 | 0.698 (anecdotal)
+#> (Intercept) |  72.07 | [7.88, 136.75] |   0.088 | 98.60% | [-33.39, 33.39] |    11.97% | 1.000 | 82025.00 | 0.439
 #>
 #> $post
-#> Parameter   |  Median |           95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   |  Median |          95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> -------------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) | -168.09 | [-388.46, 47.66] |   0.295 | 93.81% | [-60.91, 60.91] |    14.10% | 1.000 | 77003.00 | 0.241 (moderate)
+#> (Intercept) |  32.28 | [-82.65, 146.68] |   0.850 | 71.15% | [-59.41, 59.41] |    62.46% | 1.000 | 85086.00 | 0.045
 
 # lapply(lf, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal       207.3226    1329.575
+#> 1 (Intercept)             normal              0    834.704
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal       -168.375    1522.681
+#> 1 (Intercept)             normal              0    1485.14
 
 ### VLF ----
 vlf = list(); set.seed(123)
-vlf$pre = stan_glm(pre_vlf ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-vlf$post = stan_glm(post_vlf ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+vlf$pre = stan_glm(
+  formula = pre_vlf ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+vlf$post = stan_glm(
+  formula = post_vlf ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
 
 # lapply(vlf, posterior)
 #> $pre
-#> Parameter   | Median |         95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> ----------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  37.87 | [-2.44, 77.84] |   0.175 | 96.85% | [-11.08, 11.08] |     8.25% | 1.000 | 75300.00 | 0.423 (anecdotal)
+#> (Intercept) |  17.80 | [3.19, 32.95] |   0.067 | 99.01% | [-7.74, 7.74] |     9.12% | 1.000 | 84127.00 | 0.622
 #>
 #> $post
-#> Parameter   | Median |           95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |          95% CI | p (MAP) |     pd |            ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> ------------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) | -81.88 | [-194.47, 28.91] |   0.337 | 92.67% | [-31.13, 31.13] |    15.63% | 1.000 | 77179.00 | 0.219 (moderate)
+#> (Intercept) |  -5.67 | [-49.68, 40.34] |   0.970 | 59.78% | [-23.44, 23.44] |    68.02% | 1.000 | 87034.00 | 0.040
 
 # lapply(vlf, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal       37.83871    277.0244
+#> 1 (Intercept)             normal              0    193.4702
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal       -82.1875    778.1493
+#> 1 (Intercept)             normal              0    586.0416
 
 
 ## Indices de actividad autonómica --------------------------------------------------
 
 ### PNS ----
 pns = list(); set.seed(123)
-pns$pre = stan_glm(pre_pns ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-pns$post = stan_glm(post_pns ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+pns$pre = stan_glm(
+  formula = pre_pns ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+pns$post = stan_glm(
+  formula = post_pns ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
 
 # lapply(pns, posterior)
 #> $pre
-#> Parameter   | Median |         95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> ---------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  -0.24 | [-0.48,  0.00] |   0.133 | 97.58% | [-0.07, 0.07] |     6.46% | 1.000 | 76633.00 | 0.570 (anecdotal)
+#> (Intercept) |  -0.74 | [-1.86, 0.35] |   0.423 | 90.80% | [-0.57, 0.57] |    37.02% | 1.000 | 82508.00 | 0.094
 #>
 #> $post
 #> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> --------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |   0.09 | [-0.07, 0.25] |   0.551 | 85.91% | [-0.05, 0.05] |    24.75% | 1.000 | 78737.00 | 0.129 (moderate)
+#> (Intercept) |   0.08 | [-0.03, 0.18] |   0.359 | 92.39% | [-0.06, 0.06] |    33.24% | 1.000 | 83139.00 | 0.109
 
 # lapply(pns, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal     -0.2432258    1.641803
+#> 1 (Intercept)             normal              0    14.2268
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal      0.0884375    1.136281
+#> 1 (Intercept)             normal              0    1.377497
 
 
 ### SNS ----
 sns = list(); set.seed(123)
-sns$pre = stan_glm(pre_sns ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-sns$post = stan_glm(post_sns ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+sns$pre = stan_glm(
+  formula = pre_sns ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+sns$post = stan_glm(
+  formula = post_sns ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
 
 # lapply(sns, posterior)
 #> $pre
 #> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> ---------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  -0.24 | [-0.48, 0.00] |   0.134 | 97.53% | [-0.07, 0.07] |     6.62% | 1.000 | 74587.00 | 0.563 (anecdotal)
+#> (Intercept) |  -0.18 | [-0.48, 0.12] |   0.521 | 87.51% | [-0.15, 0.15] |    43.01% | 1.000 | 84513.00 | 0.077
 #>
 #> $post
 #> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> --------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  -0.16 | [-0.58, 0.26] |   0.747 | 77.34% | [-0.12, 0.12] |    32.50% | 1.000 | 79263.00 | 0.097 (strong)
+#> (Intercept) |  -0.16 | [-0.49, 0.18] |   0.643 | 82.27% | [-0.17, 0.17] |    51.20% | 1.000 | 83670.00 | 0.060
 
 # lapply(sns, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal     -0.2422581    1.653591
+#> 1 (Intercept)             normal              0    3.86994
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal     -0.1540625    2.905639
+#> 1 (Intercept)             normal              0    4.365077
 
 
 ### Stress ----
 stress = list(); set.seed(123)
-stress$pre = stan_glm(pre_stress ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
-stress$post = stan_glm(post_stress ~ 1, gaussian(), sft_protocol, iter = k, chains = ch, prior = normal())
+
+stress$pre = stan_glm(
+  formula = pre_stress ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
+
+stress$post = stan_glm(
+  formula = post_stress ~ 1,
+  family = gaussian(),
+  data = sft_protocol,
+  iter = k, chains = ch,
+  prior_intercept = normal(autoscale = TRUE)
+)
 
 # lapply(stress, posterior)
 #> $pre
-#> Parameter   | Median |         95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |             95% CI | p (MAP) |     pd |              ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> ---------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |  -2.65 | [-4.14, -1.18] |   0.004 | 99.95% | [-0.41, 0.41] |     0.23% | 1.000 | 77604.00 | 21.38 (strong)
+#> (Intercept) | 425.40 | [-412.32, 1271.95] |   0.596 | 83.99% | [-437.25, 437.25] |    49.01% | 1.000 | 83219.00 | 0.064
 #>
 #> $post
-#> Parameter   | Median |        95% CI | p (MAP) |     pd |          ROPE | % in ROPE |  Rhat |      ESS |    BF
+#> Parameter   | Median |             95% CI | p (MAP) |     pd |              ROPE | % in ROPE |  Rhat |      ESS |    BF
 #> --------------------------------------------------------------------------------------------------------------- -
-#> (Intercept) |   0.17 | [-1.55, 1.84] |   0.983 | 58.05% | [-0.47, 0.47] |    41.48% | 1.000 | 75924.00 | 0.073 (strong)
+#> (Intercept) | 424.26 | [-413.45, 1278.39] |   0.608 | 83.99% | [-435.71, 435.71] |    48.72% | 1.000 | 83694.00 | 0.064
 
 # lapply(stress, describe_prior)
 #> $pre
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal      -2.648387    10.20169
+#> 1 (Intercept)             normal              0    10931.18
 #>
 #> $post
 #>     Parameter Prior_Distribution Prior_Location Prior_Scale
-#> 1 (Intercept)             normal        0.16875    11.78323
+#> 1 (Intercept)             normal              0    10892.82
 
 
+# Guardamos los modelos ---------------------------------------------------
+
+saveRDS(rmssd, file = "models/rmssd.rds")
+saveRDS(sdnn, file = "models/sdnn.rds")
+saveRDS(mean_rr, file = "models/mean_rr.rds")
+saveRDS(hf, file = "models/hf.rds")
+saveRDS(lf, file = "models/lf.rds")
+saveRDS(vlf, file = "models/vlf.rds")
+saveRDS(pns, file = "models/pns.rds")
+saveRDS(sns, file = "models/sns.rds")
+saveRDS(stress, file = "models/stress.rds")

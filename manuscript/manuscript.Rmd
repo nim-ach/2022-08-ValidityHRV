@@ -1,0 +1,121 @@
+---
+title: ""
+bibliography: "misc/ref.bib"
+csl: "misc/vancouver.csl"
+output: 
+  word_document:
+    reference_docx: "ref.docx"
+---
+
+**Título**: [título]
+
+**Title**: [title]
+
+**Authors**: Primer autor,^1^ Segundo autor,^2^ Tercer autor,^3^ Cuarto autor,^4^ Quinto autor,^5^ Sexto autor.^6^ \*
+
+::: {custom-style="Afiliation"}
+^1^ Afiliación, lugar.
+
+^2^ Afiliación, lugar.
+
+^3^ Afiliación, lugar.
+
+^4^ Afiliación, lugar.
+
+^5^ Afiliación, lugar.
+
+^6^ Afiliación, lugar.
+:::
+
+### \*Correspondence
+
+Autor, Afiliación, lugar. e-mail: autor\@mail.com. 
+Dirección: XXXX. Teléfono: XXXX.
+
+\newpage
+
+## Abstract 
+
+**Objective**: [...]. **Material and methods**: [...]. **Results**: [...]. **Conclusion**: [...].
+
+**Keywords**: [...].
+
+\newpage
+
+# Introduction
+
+<!---- Historical background ---->
+[...].
+
+<!---- Conceptualization of the issue ---->
+[...].
+
+<!---- Main hypothesis and objectives ---->
+[...].
+
+# Material y methods
+
+## Participants
+
+[...]. 
+
+## Instruments
+
+### [Instrument 1] 
+
+[...].
+
+### [Instrument 2]
+
+[...].
+
+### [Instrument 3]
+
+[...].
+
+### [Instrument 4]
+
+[...].
+
+
+## Procedures 
+
+[...].
+
+[...].  
+
+## Statistical analysis
+
+
+
+[...], using the *R* programming language for statistical computing, [@rlanguage].
+
+# Results
+
+[...].
+
+[...]. 
+
+# Discussion
+
+[...].
+
+[...].
+
+[...].
+
+# Conclusion
+
+[...]. 
+
+# Acknowledgment
+
+[...].
+
+# Conflicts of interests
+
+[...].
+
+# References
+
+<div id="refs"></div>
