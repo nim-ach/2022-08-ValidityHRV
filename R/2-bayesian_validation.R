@@ -8,9 +8,6 @@ library(bayestestR)
 # Opciones multi-core
 options(mc.cores = parallel::detectCores())
 
-# Manipulación de datos
-library(dplyr)
-
 # Datos
 data("sft_protocol")
 
