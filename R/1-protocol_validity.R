@@ -1,222 +1,187 @@
-#' ---
-#' title: "Análisis de la validez del protocolo"
-#' author: "Matías Castillo"
-#' date: "Agosto 11, 2022"
-#' output: pdf_document
-#' ---
+# ---
+# title: "Análisis de la validez del protocolo"
+# author: "Matías Castillo"
+# date: "Agosto 11, 2022"
+# output: pdf_document
+# ---
 
 
-#' ## Paquetes y datos
-
-#+ message=FALSE, warning=FALSE
+# ## Paquetes y datos
   library(dplyr) # For data wrangling
-  library(ltm) # For cronbach alpha
+  library(bayestestR) # For describing the posterior
+  library(agRee) # For CCC
 
-  data("sft_protocol")
+  data("sft_protocol") # Cargamos los datos
 
-#' ## Función personalizada
-#'
-#' Función especificada para el cálculo del alfa de cronbach
+# ## Función personalizada
+#
+# Función especificada para el cálculo del alfa de cronbach
 
-  check_cronbach <- function(.data, ..., seed = 123, nboot = 5000, ci = TRUE) {
+  check_cc <- function(.data, ..., seed = 123, iter = 50000, ci = .95) {
     sft_protocol <- dplyr::select(.data, ...)
+    sft_protocol <- as.matrix(sft_protocol)
 
     set.seed(seed)
-    out <- ltm::cronbach.alpha(
-      data = sft_protocol,
-      standardized = TRUE,
-      CI = ci,
-      B = nboot,
-      na.rm = TRUE
+    out <- agRee::agree.ccc(
+      ratings = as.matrix(sft_protocol),
+      method = "mvn.jeffreys",
+      nmcmc = iter,
+      conf.level = ci
     )
 
-    out$alpha <- round(out$alpha, 3)
-    out$ci <- round(out$ci, 3)
+    out <- tibble(
+      ccc = out$value,
+      ci = ci,
+      ci_lower = out$lbound,
+      ci_upper = out$ubound
+    )
 
-    output <- paste0("alpha = ", out$alpha, ", CI95% [",
-           paste(unname(out$ci), collapse = ", "), "]")
-    cat(output)
+    plot <- agRee::agree.plot(sft_protocol)
+    print(plot)
+    return(out)
   }
 
-#' ## Pre-SFT
+## Pre-SFT
 
-#' ### Dominio de frecuencia
-#'
-#' High frequency
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_hf, f1_sft2_pre_hf)
+### Dominio de tiempo
 
-#' Low frequency
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_lf, f1_sft2_pre_lf)
+# SDNN
+check_cc(sft_protocol, f1_sft1_pre_sdnn, f1_sft2_pre_sdnn)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.773  0.95    0.697    0.841
 
-#' Very low frequency
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_vlf, f1_sft2_pre_vlf)
+# RMSSD
+check_cc(sft_protocol, f1_sft1_pre_rmssd, f1_sft2_pre_rmssd)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.872  0.95    0.823    0.914
 
+# Media RR
+check_cc(sft_protocol, f1_sft1_pre_mean_rr, f1_sft2_pre_mean_rr)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.866  0.95    0.817    0.911
 
-#' ### Dominio de tiempo
-#'
-#' SDNN
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_sdnn, f1_sft2_pre_sdnn)
+### Dominio de frecuencia
 
-#' RMSSD
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_rmssd, f1_sft2_pre_rmssd)
+# High frequency
+check_cc(sft_protocol, f1_sft1_pre_hf, f1_sft2_pre_hf)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.818  0.95    0.756    0.873
 
-#' Media RR
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_mean_rr, f1_sft2_pre_mean_rr)
+# Low frequency
+check_cc(sft_protocol, f1_sft1_pre_lf, f1_sft2_pre_lf)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.366  0.95    0.256    0.474
 
+# Very low frequency
+check_cc(sft_protocol, f1_sft1_pre_vlf, f1_sft2_pre_vlf)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.383  0.95    0.247    0.507
 
-#' ### Otros
-#'
-#' SD1
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_sd1, f1_sft2_pre_sd1)
+### Índices autonómicos
 
-#' SD2
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_sd2, f1_sft2_pre_sd2)
-
-#' Índice PNS
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_pns, f1_sft2_pre_pns)
-
-#' Índice SNS
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_pre_sns, f1_sft2_pre_sns)
-
-
-#' ## Post-SFT
-
-#' ### Dominio de frecuencia
-#'
-#' High frequency
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_hf, f1_sft2_post_hf)
-
-#' Low frequency
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_lf, f1_sft2_post_lf)
-
-#' Very low frequency
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_vlf, f1_sft2_post_vlf)
+# Índice PNS
+check_cc(sft_protocol, f1_sft1_pre_pns, f1_sft2_pre_pns)
+#> # A tibble: 1 × 4
+#>      ccc    ci ci_lower ci_upper
+#>    <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.0575  0.95  0.00833    0.105
 
 
-#' ### Dominio de tiempo
-#'
-#' SDNN
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_sdnn, f1_sft2_post_sdnn)
+# Índice SNS
+check_cc(sft_protocol, f1_sft1_pre_sns, f1_sft2_pre_sns)
+#> # A tibble: 1 × 7
+#>   alpha    ci ci_lower ci_upper `p(>0.7)` `p(>0.8)` `p(>0.9)`
+#>   <dbl> <dbl>    <dbl>    <dbl> <chr>     <chr>     <chr>
+#> 1 0.799  0.95    0.718    0.866 98.3%     49%       0%
 
-#' RMSSD
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_rmssd, f1_sft2_post_rmssd)
-
-#' Media RR
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_mean_rr, f1_sft2_post_mean_rr)
-
-
-#' ### Otros
-#'
-#' SD1
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_sd1, f1_sft2_post_sd1)
-
-#' SD2
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_sd2, f1_sft2_post_sd2)
-
-#' Índice PNS
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_pns, f1_sft2_post_pns)
-
-#' Índice SNS
-#+ results='asis', echo=FALSE
-check_cronbach(sft_protocol, f1_sft1_post_sns, f1_sft2_post_sns)
+# Índice stress
+check_cc(sft_protocol, f1_sft1_pre_stress, f1_sft2_pre_stress)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.660  0.95    0.551    0.758
 
 
-#' ## Delta-SFT
+## Post-SFT
 
+### Dominio de tiempo
 
-#' ### Dominio de frecuencia
-#'
-#' High frequency
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_hf = f1_sft1_post_hf/f1_sft1_pre_hf,
-       f1_sft2_delta_hf = f1_sft2_post_hf/f1_sft2_pre_hf) |>
-  check_cronbach(f1_sft1_delta_hf, f1_sft2_delta_hf)
+# SDNN
+check_cc(sft_protocol, f1_sft1_post_sdnn, f1_sft2_post_sdnn)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.724  0.95    0.627    0.808
 
-#' Low frequency
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_lf = f1_sft1_post_lf/f1_sft1_pre_lf,
-       f1_sft2_delta_lf = f1_sft2_post_lf/f1_sft2_pre_lf) |>
-  check_cronbach(f1_sft1_delta_lf, f1_sft2_delta_lf)
+# RMSSD
+check_cc(sft_protocol, f1_sft1_post_rmssd, f1_sft2_post_rmssd)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.871  0.95    0.821    0.914
 
-#' Very low frequency
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_vlf = f1_sft1_post_vlf/f1_sft1_pre_vlf,
-       f1_sft2_delta_vlf = f1_sft2_post_vlf/f1_sft2_pre_vlf) |>
-  check_cronbach(f1_sft1_delta_vlf, f1_sft2_delta_vlf)
+# Media RR
+check_cc(sft_protocol, f1_sft1_post_mean_rr, f1_sft2_post_mean_rr)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.824  0.95    0.758    0.881
 
+### Dominio de frecuencia
 
-#' ### Dominio de tiempo
-#'
-#' SDNN
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_sdnn = f1_sft1_post_sdnn/f1_sft1_pre_sdnn,
-       f1_sft2_delta_sdnn = f1_sft2_post_sdnn/f1_sft2_pre_sdnn) |>
-  check_cronbach(f1_sft1_delta_sdnn, f1_sft2_delta_sdnn)
+# High frequency
+check_cc(sft_protocol, f1_sft1_post_hf, f1_sft2_post_hf)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.762  0.95    0.675    0.834
 
-#' RMSSD
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_rmssd = f1_sft1_post_rmssd/f1_sft1_pre_rmssd,
-       f1_sft2_delta_rmssd = f1_sft2_post_rmssd/f1_sft2_pre_rmssd) |>
-  check_cronbach(f1_sft1_delta_rmssd, f1_sft2_delta_rmssd)
+# Low frequency
+check_cc(sft_protocol, f1_sft1_post_lf, f1_sft2_post_lf)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.412  0.95    0.250    0.564
 
-#' Media RR
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_mean_rr = f1_sft1_post_mean_rr/f1_sft1_pre_mean_rr,
-       f1_sft2_delta_mean_rr = f1_sft2_post_mean_rr/f1_sft2_pre_mean_rr) |>
-  check_cronbach(f1_sft1_delta_mean_rr, f1_sft2_delta_mean_rr)
+# Very low frequency
+check_cc(sft_protocol, f1_sft1_post_vlf, f1_sft2_post_vlf)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.195  0.95   0.0133    0.368
 
+### Índices autonómicos
 
-#' ### Otros
-#'
-#' SD1
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_sd1 = f1_sft1_post_sd1/f1_sft1_pre_sd1,
-       f1_sft2_delta_sd1 = f1_sft2_post_sd1/f1_sft2_pre_sd1) |>
-  check_cronbach(f1_sft1_delta_sd1, f1_sft2_delta_sd1)
+# Índice PNS
+check_cc(sft_protocol, f1_sft1_post_pns, f1_sft2_post_pns)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.755  0.95    0.669    0.832
 
-#' SD2
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_sd2 = f1_sft1_post_sd2/f1_sft1_pre_sd2,
-       f1_sft2_delta_sd2 = f1_sft2_post_sd2/f1_sft2_pre_sd2) |>
-  check_cronbach(f1_sft1_delta_sd2, f1_sft2_delta_sd2)
+# Índice SNS
+check_cc(sft_protocol, f1_sft1_post_sns, f1_sft2_post_sns)
+#> # A tibble: 1 × 4
+#>     ccc    ci ci_lower ci_upper
+#>   <dbl> <dbl>    <dbl>    <dbl>
+#> 1 0.646  0.95    0.528    0.748
 
-#' Índice PNS
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_pns = f1_sft1_post_pns/f1_sft1_pre_pns,
-       f1_sft2_delta_pns = f1_sft2_post_pns/f1_sft2_pre_pns) |>
-  check_cronbach(f1_sft1_delta_pns, f1_sft2_delta_pns)
+# Índice stress
+check_cc(sft_protocol, f1_sft1_post_stress, f1_sft2_post_stress)
+#> # A tibble: 1 × 4
+#>         ccc    ci  ci_lower ci_upper
+#>       <dbl> <dbl>     <dbl>    <dbl>
+#> 1 0.0000927  0.95 -0.000645 0.000797
 
-#' Índice SNS
-#+ results='asis', echo=FALSE
-mutate(.data = sft_protocol,
-       f1_sft1_delta_sns = f1_sft1_post_sns/f1_sft1_pre_sns,
-       f1_sft2_delta_sns = f1_sft2_post_sns/f1_sft2_pre_sns) |>
-  check_cronbach(f1_sft1_delta_sns, f1_sft2_delta_sns)

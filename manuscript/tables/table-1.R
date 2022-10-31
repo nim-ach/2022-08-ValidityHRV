@@ -25,7 +25,7 @@ local(expr = {
 })
 
 
-# Generamos tablas a partir de los modelos --------------------------------
+# Funciones auxiliares ----------------------------------------------------
 
 bind_posteriors <- function(models) {
   posterior = function(object) {
@@ -45,6 +45,19 @@ bind_posteriors <- function(models) {
     ), idcol = "SFT"
   )
 }
+
+is_outlier <- function (x, coef = 3) {
+  res <- x
+  Q1 <- quantile(x, 0.25, na.rm = TRUE)
+  Q3 <- quantile(x, 0.75, na.rm = TRUE)
+  .IQR <- IQR(x, na.rm = TRUE)
+  upper.limit <- Q3 + (coef * .IQR)
+  lower.limit <- Q1 - (coef * .IQR)
+  outlier <- ifelse(x < lower.limit | x > upper.limit, TRUE, FALSE)
+  return(outlier)
+}
+
+# Generamos tablas a partir de los modelos --------------------------------
 
 models_posteriors <- list(RMSSD = bind_posteriors(rmssd),
                           SDNN = bind_posteriors(sdnn),
@@ -68,6 +81,7 @@ numvars <- models_draws[, names(.SD), .SDcols = is.numeric]
 models_draws[, (numvars) := lapply(.SD, round, digits = 3), .SDcols = numvars]
 models_draws[, Rhat := format(Rhat, digits = 3, nsmall = 3)]
 models_draws[, Median := round(Median, 2)]
+models_draws[, ESS := round(ESS)]
 models_draws[, pd := paste0(pd * 100, "%")]
 models_draws[, ROPE_Percentage := paste0(ROPE_Percentage * 100, "%")]
 
@@ -82,5 +96,5 @@ print(tab1)
 
 saveRDS(tab1, "manuscript/tables/table-1.RDS")
 gtsave(tab1, filename = "manuscript/tables/table-1.docx")
-gtsave(tab1, filename = "manuscript/tables/table-1.pdf", vwidth = 1092)
+gtsave(tab1, filename = "manuscript/tables/table-1.pdf")
 gtsave(tab1, filename = "manuscript/tables/table-1.html")

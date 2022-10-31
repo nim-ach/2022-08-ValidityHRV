@@ -22,6 +22,17 @@ posterior = function(object) {
   )
 }
 
+is_outlier <- function (x, coef = 3) {
+  res <- x
+  Q1 <- quantile(x, 0.25, na.rm = TRUE)
+  Q3 <- quantile(x, 0.75, na.rm = TRUE)
+  .IQR <- IQR(x, na.rm = TRUE)
+  upper.limit <- Q3 + (coef * .IQR)
+  lower.limit <- Q1 - (coef * .IQR)
+  outlier <- ifelse(x < lower.limit | x > upper.limit, TRUE, FALSE)
+  return(outlier)
+}
+
 # Modelos SFT ---------------------------------------------------------
 
 # MCMC hiperparámetros
@@ -36,6 +47,7 @@ rmssd = list(); set.seed(123)
 rmssd$pre = stan_glm(
   formula = pre_rmssd ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_rmssd),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -44,6 +56,7 @@ rmssd$pre = stan_glm(
 rmssd$post = stan_glm(
   formula = post_rmssd ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_rmssd),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -76,6 +89,7 @@ sdnn = list(); set.seed(123)
 sdnn$pre = stan_glm(
   formula = pre_sdnn ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_sdnn),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -84,6 +98,7 @@ sdnn$pre = stan_glm(
 sdnn$post = stan_glm(
   formula = post_sdnn ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_sdnn),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -115,6 +130,7 @@ mean_rr = list(); set.seed(123)
 mean_rr$pre = stan_glm(
   formula = pre_mean_rr ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_mean_rr),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -123,6 +139,7 @@ mean_rr$pre = stan_glm(
 mean_rr$post = stan_glm(
   formula = post_mean_rr ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_mean_rr),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -157,6 +174,7 @@ hf = list(); set.seed(123)
 hf$pre = stan_glm(
   formula = pre_hf ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_hf),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -165,6 +183,7 @@ hf$pre = stan_glm(
 hf$post = stan_glm(
   formula = post_hf ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_hf),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -196,6 +215,7 @@ lf = list(); set.seed(123)
 lf$pre = stan_glm(
   formula = pre_lf ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_lf),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -204,6 +224,7 @@ lf$pre = stan_glm(
 lf$post = stan_glm(
   formula = post_lf ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_lf),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -236,6 +257,7 @@ vlf = list(); set.seed(123)
 vlf$pre = stan_glm(
   formula = pre_vlf ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_vlf),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -244,6 +266,7 @@ vlf$pre = stan_glm(
 vlf$post = stan_glm(
   formula = post_vlf ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_vlf),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -278,6 +301,7 @@ pns = list(); set.seed(123)
 pns$pre = stan_glm(
   formula = pre_pns ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_pns),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -286,6 +310,7 @@ pns$pre = stan_glm(
 pns$post = stan_glm(
   formula = post_pns ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_pns),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -318,6 +343,7 @@ sns = list(); set.seed(123)
 sns$pre = stan_glm(
   formula = pre_sns ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_sns),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -326,6 +352,7 @@ sns$pre = stan_glm(
 sns$post = stan_glm(
   formula = post_sns ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_sns),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -358,6 +385,7 @@ stress = list(); set.seed(123)
 stress$pre = stan_glm(
   formula = pre_stress ~ 1,
   family = gaussian(),
+  subset = !is_outlier(pre_stress),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
@@ -366,6 +394,7 @@ stress$pre = stan_glm(
 stress$post = stan_glm(
   formula = post_stress ~ 1,
   family = gaussian(),
+  subset = !is_outlier(post_stress),
   data = sft_protocol,
   iter = k, chains = ch,
   prior_intercept = normal(autoscale = TRUE)
