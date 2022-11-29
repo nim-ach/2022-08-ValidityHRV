@@ -26,69 +26,89 @@ is_outlier <- function (x, coef = 3) {
 }
 
 # Escribe la mediana para los graficos
-median_text <- function(x) {
-  out <- data.frame(y = median(x), label = paste0(round(x, 1)))
-  return(out)
-}
+# median_text <- function(x) {
+#   out <- data.frame(y = median(x), label = paste0(round(x, 1)))
+#   return(out)
+# }
 
 # Preparación de los datos ------------------------------------------------
 
-plot_data <- sft_protocol[, list(
-  id, fc_max = f1_fc_max,
-  pre_1 = f1_sft1_pre_mean_hr,
-  pre_2 = f1_sft2_pre_mean_hr,
-  peri_1 = f1_sft1_peri_mean_hr,
-  peri_2 = f1_sft2_peri_mean_hr,
-  post_1 = f1_sft1_post_mean_hr,
-  post_2 = f1_sft2_post_mean_hr)]
+ind <- names(sft_protocol)
+ind <- grep("rmssd|sdnn|mean_rr|hf|lf|pns|sns|stress", ind, value = TRUE) |>
+  grep(pattern = "f1", value = TRUE) |>
+  grep(pattern = "peri", value = TRUE, invert = TRUE)
+
+vars <- c("rmssd", "sdnn", "mean_rr", "hf", "lf", "vlf", "sns", "pns", "stress")
+var_names <- c("RMSSD", "SDNN", "Mean RR", "HF", "LF", "VLF", "SNS", "PNS", "Stress")
 
 plot_data <- melt.data.table(
-  data = plot_data,
-  id.vars = c("id", "fc_max"),
-  measure = patterns("^pre_", "^peri_", "^post_"),
-  variable.name = "SFT", variable.factor = TRUE,
-  value.name = c("Pre", "Peri", "Post"))
+  data = sft_protocol[, .SD, .SDcols = c("id", ind)],
+  id.vars = "id"
+)
 
-plot_data <- melt.data.table(
-  data = plot_data,
-  id.vars = c("id", "fc_max", "SFT"),
-  measure.vars = c("Post", "Peri", "Pre"),
-  value.name = "HR", variable.factor = TRUE,
-  variable.name = "Measurement")
+plot_data <- plot_data[, .SD[!is_outlier(value)], variable]
 
 plot_data[, `:=`(
-  SFT = `levels<-`(SFT, c("SFT-1", "SFT-2")),
-  HR = round(HR/fc_max, 3) * 100
+  sft = fcase(grepl("sft1", variable), "SFT-1",
+              grepl("sft2", variable), "SFT-2"),
+  measure = fcase(grepl("pre", variable), "Pre",
+                  grepl("post", variable), "Post"),
+  variable = factor(
+    x = gsub("f1_|sft1_|sft2_|pre_|post_", "", variable),
+    levels = vars, labels = var_names
+  )
 )]
 
-plot_data <- plot_data[, .SD[!is_outlier(HR, 1.5)], list(SFT, Measurement)]
+plot_data <- dcast(plot_data, ... ~ sft, value.var = "value")
+plot_data[, measure := factor(measure, levels = c("Pre", "Post"))]
+plot_data[, `:=`(
+  avg_value = rowMeans(data.frame(`SFT-1`,`SFT-2`)),
+  diff = `SFT-2` - `SFT-1`
+)]
+
+ci_data <- plot_data[, list(mu = mean(diff, na.rm = TRUE),
+                            sigma = sd(diff, na.rm = TRUE),
+                            avg_value = min(avg_value, na.rm = TRUE)),
+                     list(variable, measure)]
+
+ci_prob <- function(p) stats::qnorm((p+1)/2, lower.tail = TRUE)
 
 # Gráficamos --------------------------------------------------------------
 
-median_text <- plot_data[, list(HR = median(HR), label = paste0(median(HR), "%")), list(SFT, Measurement)]
-
-fig3 <- ggplot(plot_data, aes(HR, Measurement)) +
-  facet_grid(cols = vars(SFT)) +
-  stat_dots(side = "left", height = .7, col = "#3182BD", pch = 16, dotsize = 1.1, quantiles = 100) +
-  stat_slab(side = "right", aes(fill_ramp = stat(level)), fill = "#3182BD", .width = c(1, .95, .8, .5), height = 0.8, point_interval = "median_hdci") +
-  stat_pointinterval(.width = c( .95, .8, .5), point_interval = "median_hdci") +
-  stat_summary(geom = "line", fun = median, aes(group = 1), lwd = .8) +
-  ggrepel::geom_label_repel(data = median_text,
-                            mapping = aes(label = label),
-                            col = "black",
-                            nudge_y = .1,
-                            #nudge_x = c(-7,-7,7,7,0,0),
-                            size = 2.5) +
-  scale_fill_ramp_discrete(from = "white",
-                           breaks = c(.5, .8, .95, 1),
-                           labels = c("50%", '90%', '95%', '100%')) +
-  labs(fill_ramp = "HDI:", x = "% of HR max") +
+pre <- ggplot(plot_data[measure == "Pre"], aes(avg_value, diff)) +
+  facet_wrap(~ variable, scales = "free", ncol = 3) +
+  labs(x = "", y = expression(Delta * " HRV-pre")) +
+  geom_point(na.rm = TRUE) +
+  geom_hline(data = ci_data[measure == "Pre"], aes(yintercept = mu + ci_prob(.95) * sigma), lty = 2, col = "Black") +
+  geom_hline(data = ci_data[measure == "Pre"], aes(yintercept = mu - ci_prob(.95) * sigma), lty = 2, col = "Black") +
+  geom_hline(data = ci_data[measure == "Pre"], aes(yintercept = mu), lty = 1, col = "Black") +
   theme_ggdist() +
-  theme(legend.position = "top")
+  geom_label(aes(label = paste(round(mu + ci_prob(.95) * sigma, 1), "(+1.96 SD)"),
+                 y = mu + ci_prob(.95) * sigma), cex = 3.5,
+             ci_data[measure == "Pre"], vjust = "middle", hjust = "inward", fill = "#3182BD", col = "white") +
+  geom_label(aes(label = paste(round(mu - ci_prob(.95) * sigma, 1), "(-1.96 SD)"),
+                 y = mu - ci_prob(.95) * sigma), cex = 3.5,
+             ci_data[measure == "Pre"], vjust = "middle", hjust = "inward", fill = "#3182BD", col = "white")
 
-print(fig3)
+post <- ggplot(plot_data[measure == "Post"], aes(avg_value, diff)) +
+  facet_wrap(~ variable, scales = "free", ncol = 3) +
+  labs(x = "Average of both measurements", y = expression(Delta * " HRV-post")) +
+  geom_point(na.rm = TRUE) +
+  geom_hline(data = ci_data[measure == "Post"], aes(yintercept = mu + ci_prob(.95) * sigma), lty = 2, col = "Black") +
+  geom_hline(data = ci_data[measure == "Post"], aes(yintercept = mu - ci_prob(.95) * sigma), lty = 2, col = "Black") +
+  geom_hline(data = ci_data[measure == "Post"], aes(yintercept = mu), lty = 1, col = "Black") +
+  theme_ggdist() +
+  geom_label(aes(label = paste(round(mu + ci_prob(.95) * sigma, 1), "(+1.96 SD)"),
+                 y = mu + ci_prob(.95) * sigma), cex = 3.5,
+             ci_data[measure == "Post"], vjust = "middle", hjust = "inward", fill = "#3182BD", col = "white") +
+  geom_label(aes(label = paste(round(mu - ci_prob(.95) * sigma, 1), "(-1.96 SD)"),
+                 y = mu - ci_prob(.95) * sigma), cex = 3.5,
+             ci_data[measure == "Post"], vjust = "middle", hjust = "inward", fill = "#3182BD", col = "white")
+
+fig4 <- ggpubr::ggarrange(pre, post, ncol = 1, labels = c("A.", "B."))
+
 
 # Exportamos --------------------------------------------------------------
 
-ggsave(filename = "manuscript/figures/figure-3.pdf", fig3, "pdf")
-ggsave(filename = "manuscript/figures/figure-3.tiff", fig3, "tiff", dpi = 320)
+ggsave(filename = "manuscript/figures/figure-4.pdf", fig4, "pdf", width = 9, height = 16)
+ggsave(filename = "manuscript/figures/figure-4.tiff", fig4, "tiff", dpi = 320, width = 9, height = 16)
