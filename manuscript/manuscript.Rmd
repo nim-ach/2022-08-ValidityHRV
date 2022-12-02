@@ -9,26 +9,32 @@ output:
 
 **Title**: Validity and reliability of short-term heart rate variability parameters in older people in response to physical exercise
 
-**Authors**: Matías Castillo-Aguilar^1,2^, Matías Mabe Castro^2,3^, Diego Mabe Castro^1,2^, Cristian Núñez-Espinosa^2,3^\*, Pablo Valdés-Badilla^5^, Tomás Herrera-Valenzuela^6^, Eduardo Guzmán-Muñoz^7^, Moring Lang^8^, Oscar Niño^9^.
+**Authors**: Matías Castillo-Aguilar^1,2^, Matías Mabe Castro^1,3^, Diego Mabe Castro^1,2^, Pablo Valdés-Badilla^4,5^, Tomás Herrera-Valenzuela^6,7^, Eduardo Guzmán-Muñoz^8^, Moring Lang^9,10^, Óscar Niño Méndez^11^, Cristian Núñez-Espinosa^1,3,12,\*^.
 
 ::: {custom-style="Afiliation"}
-^1^ Kinesiology Department, University of Magallanes, Punta Arenas, Chile.
+^1^ Centro Asistencial de Docencia e Investigación (CADI-UMAG), University of Magallanes, Punta Arenas, Chile 
 
-^2^ Centro Asistencial de Docencia e Investigación (CADI-UMAG), University of Magallanes, Punta Arenas, Chile
+^2^ Kinesiology Department, University of Magallanes, Punta Arenas, Chile.
 
 ^3^ School of Medicine, University of Magallanes, Punta Arenas, Chile.
 
-^4^ Afiliación, lugar.
+^4^ Department of Physical Activity Sciences. Faculty of Education Sciences. Universidad Católica del Maule. Talca, Chile.
 
-^5^ Afiliación, lugar.
+^5^ Carrera de Entrenador Deportivo. Escuela de Educación. Universidad Viña del Mar, Chile.
 
-^6^ Afiliación, lugar.
+^6^ Department of Sports Sciences and Physical Activity. Faculty of Health. Universidad Santo Tomás, UST, Chile.
 
-^7^ Afiliación, lugar.
+^7^ Department of Physical Activity, Sports and Health Sciences. Faculty of Medical Sciences. Universidad de Santiago de Chile, USACH, Chile.
 
-^8^ Afiliación, lugar.
+^8^ Escuela de Kinesiología. Facultad de Salud. Universidad Santo Tomás. Chile.
 
-^9^ Afiliación, lugar.
+^9^ Center for Research in Physiology and Medicine of Altitude, Biomedical Department, Faculty of Health Sciences, Universidad de Antofagasta, Antofagasta, Chile
+
+^10^ Department of Rehabilitation Sciences and Human Movement, Faculty of Health Sciences, Universidad de Antofagasta, Antofagasta, Chile8 Afiliación, lugar.
+
+^11^ Facultad de Ciencias del Deporte y la Educación Física; Universidad de Cundinamarca; Bogotá; Colombia.
+
+^12^ Interuniversity Center for Healthy Aging, Chile
 :::
 
 ### \*Correspondence
@@ -39,9 +45,9 @@ Cristian Núñez-Espinosa, School of Medicine, University of Magallanes, Punta A
 
 ## Abstract 
 
-**Objective**: To validate a test-retest short-term exercise protocol for measuring the autonomic response to physical exercise in old adults through HRV. **Methods**: [...]. **Results**: Moderate to strong evidence in favor of a null effect between measurements was observed. In addition, moderate to very strong agreement between HRV indexes was observed among assessments, except for LF and VLF whom displayed weak agreement. **Conclusion**: Our results provide moderate to strong evidence for the use of HRV to measure cardiac autonomic response to moderate exercise, suggesting that it is sufficiently reliable to show similar results to those shown in this test-retest protocol.
+**Objective**: To validate a test-retest short-term exercise protocol for measuring the autonomic response to physical exercise in old adults through HRV. **Methods**: A test-retest cross-sectional study design was used. The participants were selected through intentional non-probabilistic sampling. A total of 105 old adults (male, n = 23 [21.9%]; female, n = 82 [78.1%]) were recruited from a local community. The evaluation protocol consists of the evaluation of HRV before and immediately after the 2-minute step test. The protocol is repeated twice on the same day, considering a time of three chronological hours between the two measurements. **Results**: The posterior distribution of estimated responses in the Bayesian framework suggests moderate to strong evidence in favor of a null effect between measurements. In addition, moderate to very strong agreement was observed between HRV indices between assessments, except for LF and VLF which showed weak agreement. **Conclusion**: Our results provide moderate to strong evidence for the use of HRV to measure cardiac autonomic response to moderate exercise, suggesting that it is sufficiently reliable to show similar results to those shown in this test-retest protocol.
 
-**Keywords**: [...].
+**Keywords**: old adults, physical exertion, exercise, heart rate variability, autonomic nervous system.
 
 \newpage
 
@@ -63,43 +69,39 @@ Currently and to the best of our knowledge, there are no standardized protocols 
 
 ## Study design
 
-A test-retest cross-sectional study design was used. The study objectives and assessment procedures were explained to all the subjects. The participants were selected through intentional non-probabilistic sampling, distributed between females (n = 82 [78.1%]) and males (n = 23 [21.9%]). Older people were monitored during two consecutive moments in the same day. The first measurement was obtained in the morning between 09:00 and 10:00 and the second measurement three hours after the previous measurement was completed. During the three hours of rest, the elderly people completed surveys and rested mentally and physically within the same evaluation building.
+A test-retest cross-sectional study design was used. The study objectives and assessment procedures were explained to all the subjects. The participants were selected through intentional non-probabilistic sampling, distributed between females and males. Older people were monitored during two consecutive moments in the same day. The first measurement was obtained in the morning between 09:00 and 10:00 and the second measurement three hours after the previous measurement was completed. During the three hours of rest, the elderly people completed surveys and rested mentally and physically within the same evaluation building.
 
-A written informed consent was obtained from all the subjects before starting this study. Ethical approval was obtained from the Ethics Committee of the local institution. This study was conducted according to the guidelines of the Declaration of Helsinki. 
+A written informed consent was obtained from all the subjects before starting this study. Ethical approval was obtained from the Ethics Committee of the local institution. This study was conducted according to the guidelines of the Declaration of Helsinki.
 
 ## Participants
 
-[...].
-
-## Instruments
-
-### [Instrument 1] 
-
-[...].
-
-### [Instrument 2]
-
-[...].
-
-### [Instrument 3]
-
-[...].
-
-### [Instrument 4]
-
-[...].
-
+A total of 105 old adults (male, n = 23 [21.9%]; female, n = 82 [78.1%]) were recruited from a local community. Subjects were included if: age 60 years or older; permanently residing in the Magallanes and Chilean Antarctic region; percentage greater than 60% of the Karnofsky Performance Status Scale, absence of the following diagnosis: diabetic neuropathy, use of pacemakers, clinical depression, cognitive or motor disability, and dementia. The exclusion criteria will be: consumption of beta-blockers during the research, taking drugs or stimulant substances within 12 hours before the cardiac evaluation, having some degree of motor disability that prevents you from moving around. No participants met the exclusion criteria. The volunteers were informed about the objectives, procedures, responsibilities, and risks of participating in the study. All participating subjects gave their permission and provided informed consent before participation. The Ethics Committee of the University of Magallanes, Chile (ACTA N°029-18/05/2022), approved this study following the regulations established by the Declaration of Helsinki on ethical principles in human beings.
 
 ## Procedures 
 
-[...].
+The evaluation protocol consists of the evaluation of HRV before and immediately after the 2-minute step test, which is a part of the Senior Fitness Test (SFT) protocol [@rikli2013senior]. It consists of an anaerobic endurance test, where each subject must march on the site as many times as possible for 2 minutes. The knees must be bent at a specific angle indicated by the evaluator according to the test specifications. The protocol is repeated twice on the same day, considering a time of three chronological hours between the two measurements. This time has been considered sufficient for cardiovascular recovery in relation to the level of intensity of the exercise performed [@gifford2018recovery; @michael2016submaximal]. During the waiting time between each execution period, older people rest and perform low-impact activities to recover their basal states prior to the execution of the first protocol. Throughout the evaluation, people are cardiac evaluated to ensure their complete well-being. The evaluation protocol is estimated to last approximately 20 minutes for each subject evaluated at each time.
 
-[...].  
+## Assessments
+
+<!-- 
+### Morphological measures
+
+Body mass (kg) and total body fat (%) were assessed by bioimpedance using the Tanita BC-558 Ironman Segmental Body Composition Monitor (Tanita Ironman, Arlington Heights, IL 60005 USA), with a concordance 89.3% compared to the Dual X-ray Absorption test using standard measurement protocols (xxx). Height was measured by CHARDER® HM230M manual height rod (Charder Electronics Co., Ltd. No.103, Guozhong Rd., Taiwan, R.O.C.). The body mass index (BMI) and the fat-free mass index (FFMI) were calculated as follow, BMI: [body weight] / [height]^2^ (kg/m^2^) and FFMI: [fat-free mass] / [height]^2^ (kg/m^2^). 
+-->
+
+### Cardiovascular parameters
+
+Blood pressure (Omron® Pressure Monitor), systolic blood pressure (SP), and diastolic blood pressure (DP) were measured. Before the cardiovascular analysis, we ensured that the participant had a SP less than 140 mmHG and a DP less than 90 mmHg.Cardiac autonomic modulation was determined via a recording of RR intervals. The volunteers remained seated in a chair during the entire HRV measurement procedure, and RR intervals were recorded continuously during the last 10 min of rest and analyzed 5 min. The breathing rate of the subjects were spontaneously. Artifacts and ectopic heartbeats (which did not exceed 3% of the recorded data) were excluded [@malik1996heart]. The time-domain parameters considered for the analysis were the square root of the mean squared differences of the successive RR intervals (RMSSD, expressed in ms), which reflect the parasympathetic influence [@buchheit2010monitoring] and the standard deviation of the RR intervals (SDNN), which is believed to reflect the total variability, that is, the sympathetic and parasympathetic contribution of the autonomic nervous system on the heart [@berntson1997heart; @buchheit2006cardiac]. The frequency domains considered were the high frequency (HF) power band that reflects the parasympathetic influence and respiratory sinus arrhythmia [@akselrod1981power] and the low frequency (LF) band associated with baroreflex activity [@goldstein2011low]. Very low-frequency band (VLF), which is multi-faceted  and is strongly associated with emotional stress [@mccraty2015heart; @fisher2014heart]. Finally, all the data obtained were digitized and analyzed using the software Kubios HRV®.
+
+Additionally, PNS, SNS and Stress Index were calculated. PNS index (Parasympathetic Nervous System Index), reflecting total vagal stimulation, is calculated from the mean R-R intervals, RMSSD and Poincaré plot index SD1 in normalized units (linked to RMSSD) and reflects how many standard deviations above or below the normal population averages the obtained values are. SNS (Sympathetic Nervous System Index), reflecting total sympathetic stimulation, is calculated from mean R-R intervals, Baevsky’s stress index (a positively related value to cardiovascular system stress and cardiac sympathetic activity) and Poincaré plot index SD2 in normalized units (related to SDNN) and its interpretation is similar to PNS Index [@berntson1997heart; @rajendra2006heart]. The Stress Index (SI) is an indicator that represents the degree of load on the ANS control system [@yoo2021heart]; it is normalized by using the square root of Baevsky’s Stress Index [@baevsky2008methodical].
+
+### 2 Minute Step Test
+
+The 2-minute walk test was performed, which is a sub-test of the Senior Fitness Test protocol [@rikli1999functional]. Vital signs were assessed and the well-being of the participant was visually checked. Then the older person stood next to a wall and measured the iliac crest and the patella, marking both measurements on the wall. Later a mark was assigned in the middle of these two distances. At the signal "go" the participant begin walking (not running) on the spot, raising each knee to the mark on the wall, as many times as possible in the 2-minute period. Only the number of times the right knee reached the required height was counted. That's the score. After the test, the older person walks slowly for one minute to cool down. Throughout the test the participant was monitored cardiacally through HRV.
 
 ## Statistical analysis
 
-We fitted a constant (intercept-only) Bayesian linear model, estimated using Markov chain Monte Carlo sampling (MCMC algorithm) with 5 chains of 50000 iterations and a warmup of 25000, to describe the variations between analogous assessments of heart rate variability (HRV) between two measurements of the Senior Fitness Test (e.g., variations beetween the previous measurement from the first and second SFT assessment, i.e., both pre-SFT measurements). A gaussian distribution centered around cero ($\mu = 0$) was specified as our prior, and the scale was specified as 2.5 times the standard deviation (SD) of the response measurement ($\sigma = 2.5 \times sd(y)$), as we are assuming that there is no variation between analogous assessments in between the two SFT, thus $\mu = 0$ reflecting that expectation. Within each model, extreme outliers were removed using boxplot methods, considering considering values above $Q3 + (3 \times IQR)$ or below $Q1 - (3 \times IQR)$. 
-In addition to previous models, concordance correlation coefficient (CCC) and its 95% credible interval (CI~95%~) was computed as a measure of agreement between analogous HRV assessments through Bayesian approach for the multivariate normal [@dai2020agree], and labeled according to @evans1996straightforward as follow: CCC < 0.2, Very weak; 0.2 <= CCC < 0.4, Weak; 0.4 <= CCC < 0.6, Moderate; 0.6 <= CCC < 0.8, Strong; CCC >= 0.8, Very strong.
+We fitted a constant (intercept-only) Bayesian linear model, estimated using Markov chain Monte Carlo sampling (MCMC algorithm) with 5 chains of 50000 iterations and a warmup of 25000, to describe the variations between analogous assessments of heart rate variability (HRV) between two measurements of the Senior Fitness Test (e.g., variations beetween the previous measurement from the first and second SFT assessment, i.e., both pre-SFT measurements). A gaussian distribution centered around cero ($\mu = 0$) was specified as our prior, and the scale was specified as 2.5 times the standard deviation (SD) of the response measurement ($\sigma = 2.5 \times sd(y)$), as we are assuming that there is no variation between analogous assessments in between the two SFT, thus $\mu = 0$ reflecting that expectation. Within each model, extreme outliers were removed using boxplot methods, considering considering values above $Q3 + (3 \times IQR)$ or below $Q1 - (3 \times IQR)$. In addition to previous models, concordance correlation coefficient (CCC) and its 95% credible interval (CI~95%~) was computed as a measure of agreement between analogous HRV assessments through Bayesian approach for the multivariate normal [@dai2020agree], and labeled according to @evans1996straightforward as follow: CCC < 0.2, Very weak; 0.2 <= CCC < 0.4, Weak; 0.4 <= CCC < 0.6, Moderate; 0.6 <= CCC < 0.8, Strong; CCC >= 0.8, Very strong.
 
 The use of the Bayesian framework represents an advantage over the classical frequentist paradigm, since it allows a direct interpretation of the results, given that full access to the posterior distribution is obtained, which allows a better understanding of the associated uncertainty of the model parameters [@hackenberger2019bayes; @ashby2006bayesian].
 
@@ -155,7 +157,7 @@ Our study has some limitations to have under consideration. We included individu
 
 # Conclusion
 
-Our results provide moderate to strong evidence for the use of HRV to measure cardiac autonomic response to moderate exercise, suggesting that it is sufficiently reliable to show similar results to those shown in this test-retest protocol. 
+Our results provide moderate to strong evidence for the use of HRV to measure cardiac autonomic response to moderate exercise, suggesting that it is sufficiently reliable to show similar results to those shown in this test-retest protocol.
 
 # Data availability statement
 
