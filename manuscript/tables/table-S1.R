@@ -47,7 +47,7 @@ models_draws <- rbindlist(models_priors, idcol = "Measure")
 
 models_draws[, `:=`(
   Measure = factor(Measure, levels = names(models_priors)),
-  SFT = factor(SFT, levels = c("pre", "post"), labels = c("Pre", "Post")),
+  SFT = factor(SFT, levels = c("pre", "post"), labels = c("∆ HRV-pre", "∆ HRV-post")),
   Parameter = NULL
 )]
 
