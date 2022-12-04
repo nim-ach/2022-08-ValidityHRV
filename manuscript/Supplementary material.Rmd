@@ -1,0 +1,45 @@
+---
+title: ""
+bibliography: "misc/ref.bib"
+#csl: "misc/vancouver.csl"
+output: 
+  word_document:
+    reference_docx: "ref.docx"
+---
+
+**Title**: Validity and reliability of short-term heart rate variability parameters in older people in response to physical exercise
+
+**Authors**: Matías Castillo-Aguilar^1,2^, Matías Mabe Castro^1,3^, Diego Mabe Castro^1,2^, Pablo Valdés-Badilla^4,5^, Tomás Herrera-Valenzuela^6,7^, Eduardo Guzmán-Muñoz^8^, Moring Lang^9,10^, Óscar Niño Méndez^11^, Cristian Núñez-Espinosa^1,3,12,\*^.
+
+::: {custom-style="Afiliation"}
+^1^ Centro Asistencial de Docencia e Investigación (CADI-UMAG), University of Magallanes, Punta Arenas, Chile 
+
+^2^ Kinesiology Department, University of Magallanes, Punta Arenas, Chile.
+
+^3^ School of Medicine, University of Magallanes, Punta Arenas, Chile.
+
+^4^ Department of Physical Activity Sciences, Faculty of Education Sciences, Universidad Católica del Maule, Talca, Chile.
+
+^5^ Carrera de Entrenador Deportivo, Escuela de Educación, Universidad Viña del Mar, Chile.
+
+^6^ Department of Sports Sciences and Physical Activity, Faculty of Health, Universidad Santo Tomás, UST, Chile.
+
+^7^ Department of Physical Activity, Sports and Health Sciences. Faculty of Medical Sciences. Universidad de Santiago de Chile, USACH, Chile.
+
+^8^ Escuela de Kinesiología, Facultad de Salud, Universidad Santo Tomás, Chile.
+
+^9^ Center for Research in Physiology and Medicine of Altitude, Biomedical Department, Faculty of Health Sciences, Universidad de Antofagasta, Antofagasta, Chile
+
+^10^ Department of Rehabilitation Sciences and Human Movement, Faculty of Health Sciences, Universidad de Antofagasta, Antofagasta, Chile.
+
+^11^ Facultad de Ciencias del Deporte y la Educación Física, Universidad de Cundinamarca, Bogotá, Colombia.
+
+^12^ Interuniversity Center for Healthy Aging, Chile
+:::
+
+### \*Correspondence
+
+Cristian Núñez-Espinosa, School of Medicine, University of Magallanes, Punta Arenas, Chile. Centro Asistencial de Docencia e Investigación CADI-UMAG, Chile. e-mail: [cristian.nunez\@umag.cl](mailto:cristian.nunez@umag.cl). Address: Avenida Bulnes 01855, Box 113-D. Phone: +56 61 2201411.
+
+
+**Table S1**. Information of the prior used for each constant model. Weakly informative priors with large scales ($\sigma$) centered around zero (with $\mu$ = 0) were used, allowing some probability to extreme values.

@@ -18,21 +18,21 @@ output:
 
 ^3^ School of Medicine, University of Magallanes, Punta Arenas, Chile.
 
-^4^ Department of Physical Activity Sciences. Faculty of Education Sciences. Universidad Católica del Maule. Talca, Chile.
+^4^ Department of Physical Activity Sciences, Faculty of Education Sciences, Universidad Católica del Maule, Talca, Chile.
 
-^5^ Carrera de Entrenador Deportivo. Escuela de Educación. Universidad Viña del Mar, Chile.
+^5^ Carrera de Entrenador Deportivo, Escuela de Educación, Universidad Viña del Mar, Chile.
 
-^6^ Department of Sports Sciences and Physical Activity. Faculty of Health. Universidad Santo Tomás, UST, Chile.
+^6^ Department of Sports Sciences and Physical Activity, Faculty of Health, Universidad Santo Tomás, UST, Chile.
 
 ^7^ Department of Physical Activity, Sports and Health Sciences. Faculty of Medical Sciences. Universidad de Santiago de Chile, USACH, Chile.
 
-^8^ Escuela de Kinesiología. Facultad de Salud. Universidad Santo Tomás. Chile.
+^8^ Escuela de Kinesiología, Facultad de Salud, Universidad Santo Tomás, Chile.
 
 ^9^ Center for Research in Physiology and Medicine of Altitude, Biomedical Department, Faculty of Health Sciences, Universidad de Antofagasta, Antofagasta, Chile
 
-^10^ Department of Rehabilitation Sciences and Human Movement, Faculty of Health Sciences, Universidad de Antofagasta, Antofagasta, Chile8 Afiliación, lugar.
+^10^ Department of Rehabilitation Sciences and Human Movement, Faculty of Health Sciences, Universidad de Antofagasta, Antofagasta, Chile.
 
-^11^ Facultad de Ciencias del Deporte y la Educación Física; Universidad de Cundinamarca; Bogotá; Colombia.
+^11^ Facultad de Ciencias del Deporte y la Educación Física, Universidad de Cundinamarca, Bogotá, Colombia.
 
 ^12^ Interuniversity Center for Healthy Aging, Chile
 :::
@@ -48,8 +48,6 @@ Cristian Núñez-Espinosa, School of Medicine, University of Magallanes, Punta A
 **Objective**: To validate a test-retest short-term exercise protocol for measuring the autonomic response to physical exercise in old adults through HRV. **Methods**: A test-retest cross-sectional study design was used. The participants were selected through intentional non-probabilistic sampling. A total of 105 old adults (male, n = 23 [21.9%]; female, n = 82 [78.1%]) were recruited from a local community. The evaluation protocol consists of the evaluation of HRV before and immediately after the 2-minute step test. The protocol is repeated twice on the same day, considering a time of three chronological hours between the two measurements. **Results**: The posterior distribution of estimated responses in the Bayesian framework suggests moderate to strong evidence in favor of a null effect between measurements. In addition, moderate to very strong agreement was observed between HRV indices between assessments, except for LF and VLF which showed weak agreement. **Conclusion**: Our results provide moderate to strong evidence for the use of HRV to measure cardiac autonomic response to moderate exercise, suggesting that it is sufficiently reliable to show similar results to those shown in this test-retest protocol.
 
 **Keywords**: old adults, physical exertion, exercise, heart rate variability, autonomic nervous system.
-
-\newpage
 
 # Introduction
 
@@ -83,15 +81,13 @@ The evaluation protocol consists of the evaluation of HRV before and immediately
 
 ## Assessments
 
-<!-- 
 ### Morphological measures
 
-Body mass (kg) and total body fat (%) were assessed by bioimpedance using the Tanita BC-558 Ironman Segmental Body Composition Monitor (Tanita Ironman, Arlington Heights, IL 60005 USA), with a concordance 89.3% compared to the Dual X-ray Absorption test using standard measurement protocols (xxx). Height was measured by CHARDER® HM230M manual height rod (Charder Electronics Co., Ltd. No.103, Guozhong Rd., Taiwan, R.O.C.). The body mass index (BMI) and the fat-free mass index (FFMI) were calculated as follow, BMI: [body weight] / [height]^2^ (kg/m^2^) and FFMI: [fat-free mass] / [height]^2^ (kg/m^2^). 
--->
+Body mass (kg) and total body fat (%) were assessed by bioimpedance using the Tanita BC-558 Ironman Segmental Body Composition Monitor (Tanita Ironman, Arlington Heights, IL 60005 USA), with a concordance 89.3% compared to the Dual X-ray Absorption test using standard measurement protocols [@mialich2011comparative; @calderon2018efecto]. Height was measured by CHARDER® HM230M manual height rod (Charder Electronics Co., Ltd. No.103, Guozhong Rd., Taiwan, R.O.C.). 
 
 ### Cardiovascular parameters
 
-Blood pressure (Omron® Pressure Monitor), systolic blood pressure (SP), and diastolic blood pressure (DP) were measured. Before the cardiovascular analysis, we ensured that the participant had a SP less than 140 mmHG and a DP less than 90 mmHg.Cardiac autonomic modulation was determined via a recording of RR intervals. The volunteers remained seated in a chair during the entire HRV measurement procedure, and RR intervals were recorded continuously during the last 10 min of rest and analyzed 5 min. The breathing rate of the subjects were spontaneously. Artifacts and ectopic heartbeats (which did not exceed 3% of the recorded data) were excluded [@malik1996heart]. The time-domain parameters considered for the analysis were the square root of the mean squared differences of the successive RR intervals (RMSSD, expressed in ms), which reflect the parasympathetic influence [@buchheit2010monitoring] and the standard deviation of the RR intervals (SDNN), which is believed to reflect the total variability, that is, the sympathetic and parasympathetic contribution of the autonomic nervous system on the heart [@berntson1997heart; @buchheit2006cardiac]. The frequency domains considered were the high frequency (HF) power band that reflects the parasympathetic influence and respiratory sinus arrhythmia [@akselrod1981power] and the low frequency (LF) band associated with baroreflex activity [@goldstein2011low]. Very low-frequency band (VLF), which is multi-faceted  and is strongly associated with emotional stress [@mccraty2015heart; @fisher2014heart]. Finally, all the data obtained were digitized and analyzed using the software Kubios HRV®.
+Blood pressure (Omron® Pressure Monitor), systolic blood pressure (SP), and diastolic blood pressure (DP) were measured. Before the cardiovascular analysis, we ensured that the participant had a SP less than 140 mmHg and a DP less than 90 mmHg. Cardiac autonomic modulation was determined via a recording of RR intervals. The volunteers remained seated in a chair during the entire HRV measurement procedure, and RR intervals were recorded continuously during the last 10 min of rest and analyzed 5 min. The breathing rate of the subjects were spontaneously. Artifacts and ectopic heartbeats (which did not exceed 3% of the recorded data) were excluded [@malik1996heart]. The time-domain parameters considered for the analysis were the square root of the mean squared differences of the successive RR intervals (RMSSD, expressed in ms), which reflect the parasympathetic influence [@buchheit2010monitoring] and the standard deviation of the RR intervals (SDNN), which is believed to reflect the total variability, that is, the sympathetic and parasympathetic contribution of the autonomic nervous system on the heart [@berntson1997heart; @buchheit2006cardiac]. The frequency domains considered were the high frequency (HF) power band that reflects the parasympathetic influence and respiratory sinus arrhythmia [@akselrod1981power] and the low frequency (LF) band associated with baroreflex activity [@goldstein2011low]. Very low-frequency band (VLF), which is multi-faceted  and is strongly associated with emotional stress [@mccraty2015heart; @fisher2014heart]. Finally, all the data obtained were digitized and analyzed using the software Kubios HRV®.
 
 Additionally, PNS, SNS and Stress Index were calculated. PNS index (Parasympathetic Nervous System Index), reflecting total vagal stimulation, is calculated from the mean R-R intervals, RMSSD and Poincaré plot index SD1 in normalized units (linked to RMSSD) and reflects how many standard deviations above or below the normal population averages the obtained values are. SNS (Sympathetic Nervous System Index), reflecting total sympathetic stimulation, is calculated from mean R-R intervals, Baevsky’s stress index (a positively related value to cardiovascular system stress and cardiac sympathetic activity) and Poincaré plot index SD2 in normalized units (related to SDNN) and its interpretation is similar to PNS Index [@berntson1997heart; @rajendra2006heart]. The Stress Index (SI) is an indicator that represents the degree of load on the ANS control system [@yoo2021heart]; it is normalized by using the square root of Baevsky’s Stress Index [@baevsky2008methodical].
 
@@ -101,13 +97,15 @@ The 2-minute walk test was performed, which is a sub-test of the Senior Fitness 
 
 ## Statistical analysis
 
-We fitted a constant (intercept-only) Bayesian linear model, estimated using Markov chain Monte Carlo sampling (MCMC algorithm) with 5 chains of 50000 iterations and a warmup of 25000, to describe the variations between analogous assessments of heart rate variability (HRV) between two measurements of the Senior Fitness Test (e.g., variations beetween the previous measurement from the first and second SFT assessment, i.e., both pre-SFT measurements). A gaussian distribution centered around cero ($\mu = 0$) was specified as our prior, and the scale was specified as 2.5 times the standard deviation (SD) of the response measurement ($\sigma = 2.5 \times sd(y)$), as we are assuming that there is no variation between analogous assessments in between the two SFT, thus $\mu = 0$ reflecting that expectation. Within each model, extreme outliers were removed using boxplot methods, considering considering values above $Q3 + (3 \times IQR)$ or below $Q1 - (3 \times IQR)$. In addition to previous models, concordance correlation coefficient (CCC) and its 95% credible interval (CI~95%~) was computed as a measure of agreement between analogous HRV assessments through Bayesian approach for the multivariate normal [@dai2020agree], and labeled according to @evans1996straightforward as follow: CCC < 0.2, Very weak; 0.2 <= CCC < 0.4, Weak; 0.4 <= CCC < 0.6, Moderate; 0.6 <= CCC < 0.8, Strong; CCC >= 0.8, Very strong.
+We fitted a constant (intercept-only) Bayesian linear model, estimated using Markov chain Monte Carlo sampling (MCMC algorithm) with 5 chains of 50000 iterations and a warm up of 25000, to describe the variations between analogous assessments of heart rate variability (HRV) between two measurements of the Senior Fitness Test (e.g., variations between the previous measurement from the first and second SFT assessment, i.e., both pre-SFT measurements). A Gaussian distribution centered around zero ($\mu = 0$) with the scale specified as 2.5 times the standard deviation (SD) of the response measurement ($\sigma = 2.5 \times sd(y)$) as our prior, given that we are assuming that there is no variation between analogous assessments in between the two SFT measurements, thus $\mu = 0$ reflecting that expectation. The priors scale for each model can be seen in the Table S1 from the supplementary material. For each model, extreme outliers were removed using box plot methods, considering considering values above $Q3 + (3 \times IQR)$ or below $Q1 - (3 \times IQR)$. 
+
+In addition to previous models, concordance correlation coefficient (CCC) and its 95% credible interval (CI~95%~) was computed as a measure of agreement between analogous HRV assessments through Bayesian approach for the multivariate normal [@dai2020agree], and labeled according to @evans1996straightforward as follow: CCC < 0.2, Very weak; 0.2 <= CCC < 0.4, Weak; 0.4 <= CCC < 0.6, Moderate; 0.6 <= CCC < 0.8, Strong; CCC >= 0.8, Very strong.
 
 The use of the Bayesian framework represents an advantage over the classical frequentist paradigm, since it allows a direct interpretation of the results, given that full access to the posterior distribution is obtained, which allows a better understanding of the associated uncertainty of the model parameters [@hackenberger2019bayes; @ashby2006bayesian].
 
 Following the **S**equential **E**ffect e**X**istence and s**I**gnificance **T**esting (SEXIT) framework to describe the effects from Bayesian models [@makowski2019indices], the median and the CI~95%~ (using the highest density interval) were reported as a measure of centrality and uncertainty, the probability of direction (pd) as measure of existence, the proportion of the posterior probability distribution that falls outside the region of practical equivalence (ROPE) as a measure of practical significance, estimated as one tenth (1/10 = 0.1) of the SD of the response variable, and Bayes factor (BF~10~) using Savage-Dickey density ratio against the point null indicating if the null value has become less or more likely given the observed data [@heck2019caveat], using this as a measure of absolute magnitude of evidence in favor or against the null hypothesis (of no effect).
 
-For BF interpretation we've considered: BF = 1, no evidence; 1 < BF <= 3, anecdotal; 3 < BF <= 10, moderate; 10 < BF <= 30, strong; 30 < BF <= 100, very strong; and BF > 100, as extreme evidence [@jeffreys1998theory]. For the proportion of the posterior in the ROPE we considered: < 1%, significant; < 2.5%, probably significant; ≤ 97.5% & ≥ 2.5%, undecided significance; > 97.5%, probably neglible; > 99%, neglible [@makowski2019indices]. The convergence and stability of the Bayesian sampling has been assessed using R-hat, which should be below 1.01 [@vehtari2019rank], and the Effective Sample Size (ESS), which should be greater than 1000 [@burkner2017brms].
+For BF interpretation we've considered: BF = 1, no evidence; 1 < BF <= 3, anecdotal; 3 < BF <= 10, moderate; 10 < BF <= 30, strong; 30 < BF <= 100, very strong; and BF > 100, as extreme evidence [@jeffreys1998theory]. For the proportion of the posterior in the ROPE we considered: < 1%, significant; < 2.5%, probably significant; ≤ 97.5% & ≥ 2.5%, undecided significance; > 97.5%, probably neglible; > 99%, neglible [@makowski2019indices]. The convergence and stability of Bayesian sampling has been assessed using R-hat, which should be below 1.01 [@vehtari2019rank], and the Effective Sample Size (ESS), which should be greater than 1000 [@burkner2017brms].
 
 All computations were performed using the *R* programming language for statistical computing on its version 4.2.1 [@rlanguage], and complementary R packages [@rstanarm; @bayestestr; @effectsize; @bayesrel].
 
@@ -137,11 +135,13 @@ local(expr = {
 })
 ```
 
-When analyzing the variations within SFT measurements, we observed strong evidence in favor of the null hypothesis on post-SFT for all domains except for stress index, whereas the evidence in favor of the null was moderate. At pre-SFT we found strong evidence in favor of the null for RMSSD, HF, SNS index; moderate evidence in favor of the null for VLF; and anecdotal evidence in favor of the null for LF. Despite the previous findings, we found very strong evidence in favor of the null hypothesis for PNS, suggesting a significant shift from pre SFT-1 to pre SFT-2; moderate evidence against the null for SDNN, mean R-R, and anecdotal evidence in against the null for stress index. The posterior distribution of each $\Delta$ associated with SFT measures and the traceplots indicating the convergence of each model can be seen in figure 1 and 2 respectively. The summary statistics of the posterior distribution and priors of each model can be seen in table 1 and 2 respectively.
+Sample characteristics and body composition parameters can be observed in [Table 1](#tab1).
 
-During the assessments, we observed that the median percentage of max heart rate (%HRmax) achieved during the measurements at SFT-1 was 66.7% CI~95%~[45.9%, 85.1%] and at SFT-2 the median %HRmax was 68.1% CI~95%~[46.5%, 88.3%]. The recorded %HRmax throughout the SFT assessments can be seen in figure 3.
+When analyzing the variations within SFT measurements, we observed strong evidence in favor of the null hypothesis on post-SFT for all domains except for stress index, whereas the evidence in favor of the null was moderate. At pre-SFT we found strong evidence in favor of the null for RMSSD, HF, SNS index; moderate evidence in favor of the null for VLF; and anecdotal evidence in favor of the null for LF. Despite the previous findings, we found very strong evidence in favor of the null hypothesis for PNS, suggesting a significant shift from pre SFT-1 to pre SFT-2; moderate evidence against the null for SDNN, mean R-R, and anecdotal evidence in against the null for stress index. The posterior distribution of each $\Delta$ associated with SFT measures and the traceplots indicating the convergence of each model can be seen in [Figure 1](#fig1) and [2](#fig2) respectively. The summary statistics of the posterior distribution of each model can be seen in [Table 2](#tab2).
 
-When evaluating the agreement between analogous HRV assessments in HRV time domains, within RMSSD we observed a strong CCC = 0.722 (CI~95%~[0.624, 0.808]) at pre-SFT, and strong CCC = 0.755 (CI~95%~[0.666, 0.832]) at post-SFT, within SDNN we observed a strong CCC = 0.651 (CI~95%~[0.534, 0.751]) at pre-SFT, and  strong CCC = 0.712 (CI~95%~[0.608, 0.801]) at post-SFT, and for mean R-R we found very strong CCC = 0.866 (CI~95%~[0.817, 0.911]) at pre-SFT, and very strong CCC = 0.824 (CI~95%~[0.758, 0.881]) at post-SFT. For the frequency domains, within HF we found a moderate CCC = 0.449 (CI~95%~[0.285, 0.601]) at pre-SFT, and strong CCC = 0.703 (CI~95%~[0.599, 0.794]) at post-SFT, within LF we observed a weak CCC = 0.376 (CI~95%~[0.201, 0.540]) at pre-SFT, and strong CCC = 0.656 (CI~95%~[0.538, 0.761]) at post-SFT, and for VLF we observed a  weak CCC = 0.335 (CI~95%~[0.159, 0.502]) at pre-SFT, and a weak CCC = 0.361 (CI~95%~[0.199, 0.520]) at post-SFT. Finally, when assessing autonomic indexes such as PNS, we observed a strong CCC = 0.769 (CI~95%~[0.687, 0.840]) at pre-SFT, and a strong CCC = 0.755 (CI~95%~[0.669, 0.832]) at post-SFT, while for SNS index we found a very strong CCC = 0.839 (CI~95%~[0.778, 0.893]) at pre-SFT, and a strong CCC = 0.780 (CI~95%~[0.698, 0.849]) at post-SFT, and similarly, in the stress index we observed a strong CCC = 0.716 (CI~95%~[0.614, 0.800]) at pre-SFT, and a strong CCC = 0.726 (CI~95%~[0.628, 0.811]) at post-SFT. The Bland-Altman plots and CI~95%~ agreement limits can be seen at figure 4.
+During the assessments, we observed that the median percentage of max heart rate (%HRmax) achieved during the measurements at SFT-1 was 66.7% CI~95%~[45.9%, 85.1%] and at SFT-2 the median %HRmax was 68.1% CI~95%~[46.5%, 88.3%] during measurements. The recorded %HRmax throughout the SFT assessments can be seen in [Figure 3](#fig3).
+
+The concordance and agreement limits between measurements can be seen in [Table 2](#tab2) and [Figure 4](#fig4) respectively.
 
 # Discussion
 
@@ -177,14 +177,16 @@ The authors declare that the research was conducted without any commercial or fi
 
 \newpage
 
-**Figure 1**. Posterior distributions for each HRV measure for each difference between SFT pre and post assessments (∆HRV-SFT^[2-1]^). This represents the uncertainty around each estimate, and the probability associated with it.
+[**Figure 1**]{#fig1}. Posterior distributions for each HRV measure for each difference between SFT pre and post assessments (∆HRV-SFT^[2-1]^). This represents the uncertainty around each estimate, and the probability associated with it.
 
-**Figure 2**. Traceplots indicating the estimated values for ∆HRV-SFT^[2-1]^ on each iteration (horizontal axis) for each MCMC chain. The white line at the center of each traceplot represent the median value from all chains in 500-iteration intervals. A, model diagnostics for HRV parameters pre-SFT; B, model diagnostics for HRV parameters post-SFT.
+[**Figure 2**]{#fig2}. Traceplots indicating the estimated values for ∆HRV-SFT^[2-1]^ on each iteration (horizontal axis) for each MCMC chain. The white line at the center of each traceplot represent the median value from all chains in 500-iteration intervals. A, model diagnostics for HRV parameters pre-SFT; B, model diagnostics for HRV parameters post-SFT.
 
-**Figure 3**. Raincloud plots on the mean heart rate for each measurement during both SFT protocols. The black line at the center of each Raincloud plot represent the median value observed from the data.
+[**Figure 3**]{#fig3}. Raincloud plots on the mean heart rate for each measurement during both SFT protocols. The black line at the center of each Raincloud plot represent the median value observed from the data.
 
-**Figure 4**. Bland-Altman plots and 95% limits of agreement between pairs of measurements in correlative assessments relative to the aplication of the SFT.
+[**Figure 4**]{#fig4}. Bland-Altman plots and 95% limits of agreement between pairs of measurements in correlative assessments relative to the application of the SFT.
 
-**Table 1**. Summary of the models and model diagnostics for each HRV measurement within SFT assessments. CI, credible interval; pd, probability of direction; ROPE, region of practical equivalence; ESS, effective sample size; BF, bayes factor.
+[**Table 1**]{#tab1}. Overall and aggregated by sex descriptive statistics of body composition parameters from the study sample.
 
-**Table 2**. Information of the prior used for each constant model. Weakly informative priors with large scales ($\sigma$) centered around zero (with $\mu$ = 0) were used, allowing some probability to extreme values.
+[**Table 2**]{#tab2}. Summary and model diagnostics for each HRV measurement within SFT assessments. CI, credible interval; pd, probability of direction; ROPE, region of practical equivalence; ESS, effective sample size; BF, Bayes factor.
+
+[**Table 3**]{#tab3}. Lin's concordance correlation coefficients evaluating the agreement between analogous HRV measurements.

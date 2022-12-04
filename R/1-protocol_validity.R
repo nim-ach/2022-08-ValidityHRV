@@ -44,7 +44,7 @@
       conf.level = ci
     )
 
-    out <- tibble(
+    out <- dplyr::tibble(
       ccc = out$value,
       ci = ci,
       ci_lower = out$lbound,
