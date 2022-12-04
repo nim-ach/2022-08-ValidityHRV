@@ -72,7 +72,7 @@ fig3 <- ggplot(plot_data, aes(HR, Measurement)) +
   stat_dots(side = "left", height = .7, col = "#3182BD", pch = 16, dotsize = 1.1, quantiles = 100) +
   stat_slab(side = "right", aes(fill_ramp = stat(level)), fill = "#3182BD", .width = c(1, .95, .8, .5), height = 0.8, point_interval = "median_hdci") +
   stat_pointinterval(.width = c( .95, .8, .5), point_interval = "median_hdci") +
-  stat_summary(geom = "line", fun = median, aes(group = 1), lwd = .8) +
+  # stat_summary(geom = "line", fun = median, aes(group = 1), lwd = .8) +
   ggrepel::geom_label_repel(data = median_text,
                             mapping = aes(label = label),
                             col = "black",
@@ -90,5 +90,5 @@ print(fig3)
 
 # Exportamos --------------------------------------------------------------
 
-ggsave(filename = "manuscript/figures/figure-3.pdf", fig3, "pdf")
-ggsave(filename = "manuscript/figures/figure-3.tiff", fig3, "tiff", dpi = 320)
+ggsave(filename = "manuscript/figures/figure-3.pdf", fig3, "pdf", width = 8, height = 6)
+ggsave(filename = "manuscript/figures/figure-3.tiff", fig3, "tiff", dpi = 320, width = 8, height = 6)
