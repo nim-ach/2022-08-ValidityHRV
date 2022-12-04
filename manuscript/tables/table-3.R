@@ -44,7 +44,6 @@ check_cc <- function(.data, ..., seed = 123, iter = 50000, ci = .95) {
 data("sft_protocol")
 sft_protocol <- as.data.table(sft_protocol)
 
-
 # Generamos tabla con descriptivos ----------------------------------------
 
 ind <- names(sft_protocol)
@@ -72,9 +71,10 @@ tbl_data[, `:=`(
 )]
 
 tbl_data <- dcast(tbl_data, ... ~ sft, value.var = "value")
-tbl_data[, measure := factor(measure, levels = c("Pre", "Post"), labels = c("∆ HRV-pre", "∆ HRV-post"))]
 
 gt_tbl <- tbl_data[, check_cc(.SD, `SFT-1`, `SFT-2`), list(variable, measure)]
+
+gt_tbl[, measure := factor(measure, levels = c("Pre", "Post"), labels = c("∆ HRV-pre", "∆ HRV-post"))][]
 
 gt_tbl[, ci := effectsize::interpret_r(ccc, rules = "evans1996")
        ][, ci := stringr::str_to_title(ci)][]
@@ -83,9 +83,10 @@ gt_tbl[, `:=`(ccc = round(ccc, 3),
               ci_lower = round(ci_lower, 3),
               ci_upper = round(ci_upper, 3))][]
 
+
 names(gt_tbl) <- c("Parameter", "Measurement", "CCC", "Interpretation", "Low", "High")
 
-tbl <- gt(gt_tbl, groupname_col = "Measurement") |>
+tbl <- gt(gt_tbl[order(Measurement)], groupname_col = "Measurement") |>
   gt::tab_spanner(label = md("**CI 95%**"), columns = 5:6) |>
   gt::tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
   gt::tab_footnote(footnote = "CCC = Lin's concordance correlation coefficient",
