@@ -15,7 +15,7 @@ output:
 ^1^ Centro Asistencial de Docencia e Investigación (CADI-UMAG), University of Magallanes, Punta Arenas, Chile 
 
 ^2^ Kinesiology Department, University of Magallanes, Punta Arenas, Chile.
-
+ 
 ^3^ School of Medicine, University of Magallanes, Punta Arenas, Chile.
 
 ^4^ Department of Physical Activity Sciences, Faculty of Education Sciences, Universidad Católica del Maule, Talca, Chile.
