@@ -57,7 +57,7 @@ plot_data <- melt.data.table(
   variable.name = "Measurement")
 
 plot_data[, `:=`(
-  SFT = `levels<-`(SFT, c("SFT-1", "SFT-2")),
+  SFT = `levels<-`(SFT, c("TMST-1", "TMST-2")),
   HR = round(HR/fc_max, 3) * 100
 )]
 

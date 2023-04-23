@@ -52,13 +52,13 @@ fig1 <- ggplot(plot_data, aes(x = `(Intercept)`, y = sft)) +
   tidybayes::stat_halfeye(
     mapping = aes(fill = stat(level)),
     .width = c(.5, .8, .95),
-    normalize = "groups",
+    # normalize = "groups",
     point_interval = ggdist::mode_hdci
   ) +
   geom_vline(xintercept = 0, linetype = "dashed") +
   tidybayes::theme_ggdist() +
-  labs(x = expression(Delta * " SFT [2 - 1]"),
-       y = "SFT",
+  labs(x = expression(Delta * " TMST [2"-"1]"),
+       y = "TMST",
        fill = "CI") +
   scale_x_continuous(expand = c(-.1,.1)) +
   scale_y_discrete(expand = c(.05,.05)) +
@@ -68,5 +68,6 @@ fig1 <- ggplot(plot_data, aes(x = `(Intercept)`, y = sft)) +
 
 print(fig1)
 
-ggsave(filename = "manuscript/figures/figure-1.pdf", fig1, "pdf")
-ggsave(filename = "manuscript/figures/figure-1.tiff", fig1, "tiff", dpi = 320)
+ggsave(filename = "manuscript/figures/figure-1.pdf", fig1, "pdf", width = 8, height = 10)
+pdf(file = "manuscript/figures/figure-1.pdf", width = 8, height = 10); print(fig1); dev.off()
+ggsave(filename = "manuscript/figures/figure-1.tiff", fig1, "tiff", dpi = 320, width = 8, height = 10)
